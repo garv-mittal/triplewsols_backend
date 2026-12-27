@@ -7,9 +7,14 @@ async function start() {
   let db;
   try {
     db = await connectDatabase(config);
-  } catch {
+  } catch (error) {
+    console.error("MongoDB startup failed.", {
+      name: error.name,
+      code: error.code,
+      message: error.message,
+    });
     throw new Error(
-      "MongoDB connection or index setup failed. Check the URI and database permissions.",
+      "MongoDB connection or index setup failed. Check the startup details above.",
     );
   }
 

@@ -2,7 +2,7 @@ export function readConfig(env = process.env) {
   const mongodbUri = env.MONGODB_URI?.trim();
   if (!mongodbUri || !/^mongodb(?:\+srv)?:\/\//.test(mongodbUri)) {
     throw new Error(
-      "Set MONGODB_URI in backend/.env to your MongoDB connection string.",
+      "Set the MONGODB_URI environment variable to your MongoDB connection string.",
     );
   }
 
